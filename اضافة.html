@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>إضافة سنّة جديدة — مولّد الكود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #020617;
+    --panel: #0f172a;
+    --panel-soft: #16223b;
+    --line: rgba(148, 163, 184, .16);
+    --line-strong: rgba(148, 163, 184, .3);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #2563eb;
+    --blue-strong: #1d4ed8;
+    --sky: #3b82f6;
+    --green: #10b981;
+    --card-bg: linear-gradient(180deg, #0f182b 0%, #020617 100%);
+    --card-border: rgba(51, 65, 85, .86);
+    --radius: 1.25rem;
+    --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top, rgba(37,99,235,.16), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    padding: 2.5rem 1.25rem 5rem;
+  }
+  .wrap { width: min(880px, 94vw); margin: 0 auto; }
+  header { text-align: center; margin-bottom: 2rem; }
+  header h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 .5rem; }
+  header p { color: var(--muted); margin: 0; line-height: 1.8; }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 22px 48px -34px rgba(2,6,23,.75);
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    margin: 0 0 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+  }
+  .card h2 .badge-num {
+    display: inline-grid;
+    place-items: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(37,99,235,.18);
+    color: var(--sky);
+    font-size: .85rem;
+    font-weight: 700;
+  }
+  .field { margin-bottom: 1.1rem; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    margin-bottom: .5rem;
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  label .hint { font-weight: 400; opacity: .75; }
+  input[type=text], textarea, select {
+    width: 100%;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: .7rem;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: .96rem;
+    padding: .7rem .85rem;
+    resize: vertical;
+  }
+  input[type=text]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--line-strong);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.16);
+  }
+  textarea { min-height: 88px; line-height: 1.7; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .checkbox-row {
+    display: flex; align-items: center; gap: .6rem;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: .7rem;
+    padding: .7rem .85rem;
+  }
+  .checkbox-row input { width: 17px; height: 17px; accent-color: var(--blue); }
+  .checkbox-row label { margin: 0; font-weight: 500; color: var(--text); }
+  .related-item { display: flex; gap: .5rem; margin-bottom: .5rem; }
+  .related-item input { flex: 1; }
+  .small-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--panel-soft);
+    color: var(--text);
+    border-radius: .6rem;
+    padding: .5rem .9rem;
+    font-family: var(--font);
+    font-size: .85rem;
+    cursor: pointer;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; margin: 1.6rem 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 50px;
+    padding: 0 1.5rem;
+    border-radius: .75rem;
+    border: none;
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--sky), var(--blue));
+    color: #fff;
+    box-shadow: 0 16px 34px -14px rgba(37,99,235,.55);
+  }
+  .btn.primary:disabled { opacity: .5; cursor: not-allowed; }
+  #output { display: none; }
+  .output-card { position: relative; }
+  .output-card h2 { justify-content: space-between; }
+  .output-card .btn-group { display: flex; gap: .5rem; }
+  pre {
+    background: #010409;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: .84rem;
+    line-height: 1.65;
+    direction: ltr;
+    text-align: left;
+    color: #d3dae6;
+  }
+  pre .k { color: #7dd3fc; }
+  pre .s { color: #a7f3d0; }
+  .note {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-top: .8rem;
+    line-height: 1.8;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--green);
+    color: #06281c;
+    font-weight: 700;
+    padding: .7rem 1.3rem;
+    border-radius: .8rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .req { color: #f87171; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>مولّد كود السنن</h1>
+    <p>قال صلى الله عليه وسلم: استعن بالله ولا تعجز</p>
+  </header>
+
+  <form id="sunnah-form">
+    <div class="card">
+      <h2><span class="badge-num">1</span> البيانات الأساسية</h2>
+      <div class="field">
+        <label for="title">عنوان السنّة <span class="req">*</span></label>
+        <input type="text" id="title" required placeholder="مثال: الإطالة في الجلوس بين السجدتين" />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="category">القسم <span class="req">*</span></label>
+          <select id="category" required>
+            <option value="daily" data-name="سنن اليوم والليلة">سنن اليوم والليلة</option>
+            <option value="prayer" data-name="سنن الصلاة">سنن الصلاة</option>
+            <option value="home" data-name="سنن المنزل">سنن المنزل</option>
+            <option value="social" data-name="سنن التعامل">سنن التعامل</option>
+            <option value="travel" data-name="سنن السفر">سنن السفر</option>
+            <option value="occasions" data-name="سنن المناسبات">سنن المناسبات</option>
+            <option value="__new__">+ قسم جديد…</option>
+          </select>
+        </div>
+        <div class="field" id="new-category-field" style="display:none;">
+          <label for="new-category-name">اسم القسم الجديد</label>
+          <input type="text" id="new-category-name" placeholder="مثال: سنن الطعام" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="tagline">وصف قصير للقسم <span class="hint">(يظهر أعلى صفحة التفاصيل — اختياري)</span></label>
+        <input type="text" id="tagline" placeholder="مثال: سنن في الصلاة" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge-num">2</span> النصوص</h2>
+      <div class="field">
+        <label for="summary">ملخص مختصر <span class="req">*</span> <span class="hint">(يظهر في الكارت وبداية صفحة التفاصيل)</span></label>
+        <textarea id="summary" required placeholder="جملة أو جملتين تلخّص السنّة"></textarea>
+      </div>
+      <div class="field">
+        <label for="fullText">نص الحديث الكامل <span class="req">*</span></label>
+        <textarea id="fullText" required style="min-height: 130px;" placeholder="النص الكامل للحديث"></textarea>
+      </div>
+      <div class="field">
+        <label for="chain">السند / المرجع <span class="hint">(اختياري)</span></label>
+        <textarea id="chain" placeholder="مثال: رواه البخاري ومسلم"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge-num">3</span> سنن مرتبطة <span class="hint" style="font-weight:400; font-size:.85rem;">(اختياري — تظهر أسفل صفحة التفاصيل)</span></h2>
+      <div id="related-list">
+        <div class="related-item"><input type="text" placeholder="سنة مرتبطة 1" /></div>
+      </div>
+      <button type="button" class="small-btn" id="add-related">+ إضافة سنة مرتبطة</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge-num">4</span> إعدادات إضافية</h2>
+      <div class="row">
+        <div class="field">
+          <label for="sid">معرّف فريد (id) <span class="hint">— يلزم عدم تكراره</span></label>
+          <input type="text" id="sid" />
+        </div>
+        <div class="field">
+          <div class="checkbox-row" style="margin-top: 1.9rem;">
+            <input type="checkbox" id="featured" />
+            <label for="featured">إظهارها في قسم "مختارات" بالصفحة الرئيسية</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">توليد الكود ↓</button>
+    </div>
+  </form>
+
+  <div id="output">
+    <div class="card output-card">
+      <h2>
+        <span><span class="badge-num">A</span> كود الصفحة الرئيسية — الصق داخل <code>app.js</code></span>
+        <span class="btn-group">
+          <button type="button" class="small-btn" data-copy="code-app">نسخ</button>
+          <button type="button" class="small-btn" data-share="code-app">مشاركة</button>
+        </span>
+      </h2>
+      <pre id="code-app"></pre>
+      <p class="note">الصق هذا الكود داخل مصفوفة <code>sunnahs</code> في أعلى <code>app.js</code> (بعد أي عنصر موجود، مع فاصلة <code>,</code> قبله). لو اخترت "قسم جديد"، ضيف سطر له في مصفوفة <code>categories</code> بالأعلى كمان.</p>
+    </div>
+
+    <div class="card output-card">
+      <h2>
+        <span><span class="badge-num">B</span> كود صفحة التفاصيل — الصق داخل <code>detail-alt.js</code></span>
+        <span class="btn-group">
+          <button type="button" class="small-btn" data-copy="code-detail">نسخ</button>
+          <button type="button" class="small-btn" data-share="code-detail">مشاركة</button>
+        </span>
+      </h2>
+      <pre id="code-detail"></pre>
+      <p class="note">الصق هذا الكود داخل مصفوفة <code>sunnahs</code> في أعلى <code>detail-alt.js</code>.</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="copy-both">نسخ الكودين معًا</button>
+      <button type="button" class="btn primary" id="share-both" style="background:linear-gradient(135deg,#10b981,#059669);">مشاركة الكودين معًا</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">تم النسخ ✓</div>
+
+<script>
+const form = document.getElementById("sunnah-form");
+const categorySelect = document.getElementById("category");
+const newCategoryField = document.getElementById("new-category-field");
+const newCategoryName = document.getElementById("new-category-name");
+const relatedList = document.getElementById("related-list");
+const addRelatedBtn = document.getElementById("add-related");
+const output = document.getElementById("output");
+const toast = document.getElementById("toast");
+
+categorySelect.addEventListener("change", () => {
+  newCategoryField.style.display = categorySelect.value === "__new__" ? "block" : "none";
+});
+
+addRelatedBtn.addEventListener("click", () => {
+  const items = relatedList.querySelectorAll(".related-item").length;
+  if (items >= 3) return;
+  const div = document.createElement("div");
+  div.className = "related-item";
+  div.innerHTML = `<input type="text" placeholder="سنة مرتبطة ${items + 1}" />`;
+  relatedList.appendChild(div);
+  if (relatedList.querySelectorAll(".related-item").length >= 3) {
+    addRelatedBtn.style.display = "none";
+  }
+});
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, "\\n");
+}
+
+function slugify() {
+  return "s" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100);
+}
+
+document.getElementById("sid").value = slugify();
+
+const THUMBS = [
+  "linear-gradient(135deg, #1d4ed8, #0f172a), radial-gradient(circle at left top, #60a5fa, transparent 40%)",
+  "linear-gradient(135deg, #2563eb, #0f172a), radial-gradient(circle at top right, #93c5fd, transparent 45%)",
+  "linear-gradient(135deg, #1e40af, #0f172a), radial-gradient(circle at 70% 20%, #60a5fa, transparent 35%)",
+  "linear-gradient(135deg, #1d4ed8, #020617), radial-gradient(circle at center, #93c5fd, transparent 30%)",
+  "linear-gradient(135deg, #3b82f6, #0f172a), radial-gradient(circle at top, #bfdbfe, transparent 40%)",
+];
+
+function highlight(code) {
+  return code
+    .replace(/(&quot;[^&]*?&quot;)(?=:)/g, '<span class="k">$1</span>')
+    .replace(/: (&quot;.*?&quot;)/g, ': <span class="s">$1</span>');
+}
+function htmlesc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const title = document.getElementById("title").value.trim();
+  const summary = document.getElementById("summary").value.trim();
+  const fullText = document.getElementById("fullText").value.trim();
+  const chain = document.getElementById("chain").value.trim();
+  const tagline = document.getElementById("tagline").value.trim();
+  const featured = document.getElementById("featured").checked;
+  const id = document.getElementById("sid").value.trim() || slugify();
+
+  let categoryId = categorySelect.value;
+  let categoryName = categorySelect.options[categorySelect.selectedIndex].dataset.name || "";
+  if (categoryId === "__new__") {
+    const newName = newCategoryName.value.trim();
+    categoryId = newName ? newName.replace(/\s+/g, "-").toLowerCase() : "new-category";
+    categoryName = newName || "قسم جديد";
+  }
+
+  const related = Array.from(relatedList.querySelectorAll("input"))
+    .map((i) => i.value.trim())
+    .filter(Boolean);
+
+  const thumb = THUMBS[Math.floor(Math.random() * THUMBS.length)];
+
+  const appCode =
+`{
+    id: "${esc(id)}",
+    title: "${esc(title)}",
+    category: "${esc(categoryId)}",
+    categoryName: "${esc(categoryName)}",
+    summary: "${esc(summary)}",
+    hasImage: true,
+    thumb: "${thumb}",
+    excerpt: "${esc(summary)}",
+    fullText: "${esc(fullText)}",
+    chain: "${esc(chain)}",
+    featured: ${featured},
+},`;
+
+  const relatedBlock = related.length
+    ? `[\n${related.map((r) => `            "${esc(r)}",`).join("\n")}\n        ]`
+    : `[]`;
+
+  const detailCode =
+`{
+    id: "${esc(id)}",
+    title: "${esc(title)}",
+    categoryName: "${esc(categoryName)}",
+    quickLinks: ["عرض المختصر", "النص الكامل", "السند", "سنن مشابهة"],
+    tagline: "${esc(tagline || categoryName)}",
+    brief: "${esc(summary)}",
+    fullText: "${esc(fullText)}",
+    chain: "${esc(chain)}",
+    related: ${relatedBlock},
+},`;
+
+  document.getElementById("code-app").innerHTML = highlight(htmlesc(appCode));
+  document.getElementById("code-detail").innerHTML = highlight(htmlesc(detailCode));
+  document.getElementById("code-app").dataset.raw = appCode;
+  document.getElementById("code-detail").dataset.raw = detailCode;
+
+  output.style.display = "block";
+  output.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  const copyTarget = e.target.closest("[data-copy]");
+  if (copyTarget) {
+    const el = document.getElementById(copyTarget.dataset.copy);
+    const ok = await copyText(el.dataset.raw || el.textContent);
+    showToast(ok ? "تم النسخ ✓" : "تعذّر النسخ التلقائي، انسخ يدويًا");
+  }
+  const shareTarget = e.target.closest("[data-share]");
+  if (shareTarget) {
+    const el = document.getElementById(shareTarget.dataset.share);
+    const text = el.dataset.raw || el.textContent;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "كود سنّة جديدة", text });
+      } catch {}
+    } else {
+      const ok = await copyText(text);
+      showToast(ok ? "المشاركة غير مدعومة، تم النسخ بدلاً منها ✓" : "تعذّرت المشاركة والنسخ");
+    }
+  }
+});
+
+document.getElementById("copy-both").addEventListener("click", async () => {
+  const appRaw = document.getElementById("code-app").dataset.raw || "";
+  const detailRaw = document.getElementById("code-detail").dataset.raw || "";
+  const combined =
+`// ---- الصق هذا داخل app.js (مصفوفة sunnahs) ----
+${appRaw}
+
+// ---- الصق هذا داخل detail-alt.js (مصفوفة sunnahs) ----
+${detailRaw}`;
+  const ok = await copyText(combined);
+  showToast(ok ? "تم نسخ الكودين معًا ✓" : "تعذّر النسخ التلقائي");
+});
+
+document.getElementById("share-both").addEventListener("click", async () => {
+  const appRaw = document.getElementById("code-app").dataset.raw || "";
+  const detailRaw = document.getElementById("code-detail").dataset.raw || "";
+  const combined =
+`// app.js
+${appRaw}
+
+// detail-alt.js
+${detailRaw}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "كود سنّة جديدة", text: combined });
+      return;
+    } catch { /* fall through to copy */ }
+  }
+  const ok = await copyText(combined);
+  showToast(ok ? "المشاركة غير مدعومة، تم نسخ الكودين ✓" : "تعذّرت المشاركة والنسخ");
+});
+</script>
+</body>
+</html>
